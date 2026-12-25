@@ -1,0 +1,6 @@
+{
+  "name": "Giftora - Premium Gift Boutique",
+  "description": "Discover thoughtful gifts, artisanal cakes, luxury chocolates, plush bears, fresh bouquets, and personalized surprises for life's sweetest celebrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

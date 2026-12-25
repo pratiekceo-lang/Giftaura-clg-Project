@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #FFF9F3;
+  --bg-blush: #FBEBE6;
+  --bg-soft-white: #FFFDFB;
+  --bg-peach: #FCE1C8;
+  --bg-rose: #F9D3DC;
+  --bg-lavender: #E9DAF4;
+  --color-gb-primary: #8C1C45;
+  --color-gb-gold: #B8893A;
+  --color-gb-blush-surface: #F8E7E4;
+  --color-gb-heading: #2A1418;
+  --color-gb-text: #5C3D3A;
+  --color-gb-border: #EBD3CF;
+  --color-gb-card-border: #F3DDD8;
+}
+
+@theme {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --color-bg-cream: var(--bg-cream);
+  --color-bg-blush: var(--bg-blush);
+  --color-bg-soft-white: var(--bg-soft-white);
+  --color-bg-peach: var(--bg-peach);
+  --color-bg-rose: var(--bg-rose);
+  --color-bg-lavender: var(--bg-lavender);
+  --color-gift-primary: #8C1C45;
+  --color-gift-primary-hover: #6E1435;
+  --color-gift-primary-light: #F7DDE8;
+  --color-gift-gold: #B8893A;
+  --color-gift-soft-pink: #FBEBE6;
+  --color-gift-blush: #F8E7E4;
+  --color-gift-peach: #FCE1C8;
+  --color-gift-yellow: #FFF1D7;
+  --color-gift-mint: #E4F2E4;
+  --color-gift-lavender: #E9DAF4;
+  --color-gift-dark: #2A1418;
+  --color-gift-muted: #5C3D3A;
+  --color-gift-footer: #3A0F20;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #2A1418;
+  background-color: #FFF9F3;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.bg-mesh-hero {
+  background:
+    radial-gradient(circle at 12% 25%, #F9D3DC 0, transparent 45%),
+    radial-gradient(circle at 88% 30%, #FCE1C8 0, transparent 45%),
+    #FFF9F3;
+}
+
+.bg-mesh-soft {
+  background:
+    radial-gradient(circle at 10% 15%, #F9D3DC 0, transparent 45%),
+    radial-gradient(circle at 90% 85%, #E9DAF4 0, transparent 50%),
+    #FFF9F3;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Home Hero floating text animations */
+@keyframes heroRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFloatHeading {
+  0%, 100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes heroFloatSubtle {
+  0%, 100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -4.5px, 0);
+  }
+}
+
+@keyframes heroFloatBadge {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.hero-float-heading {
+  will-change: transform, opacity;
+  animation:
+    heroRiseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both,
+    heroFloatHeading 5s ease-in-out 0.8s infinite;
+}
+
+.hero-float-body {
+  will-change: transform, opacity;
+  animation:
+    heroRiseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both,
+    heroFloatSubtle 6s ease-in-out 0.94s infinite;
+}
+
+.hero-rise-cta {
+  will-change: transform, opacity;
+  animation: heroRiseIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.hero-rise-trust {
+  will-change: transform, opacity;
+  animation: heroRiseIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+.hero-float-badge {
+  will-change: transform;
+  animation: heroFloatBadge 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float-heading,
+  .hero-float-body,
+  .hero-rise-cta,
+  .hero-rise-trust,
+  .hero-float-badge {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+/* Diya icon (Festivals occasion tab) */
+.diya-flame-fill {
+  fill: var(--flame-color, #F4B6C4);
+}
+
+.diya-icon {
+  transition: transform 200ms ease;
+}
+
+.diya-tab {
+  --flame-color: #F4B6C4;
+}
+
+.diya-tab:hover:not(.tab-active) {
+  --flame-color: #E6C27A;
+}
+
+.diya-tab:hover:not(.tab-active) .diya-icon {
+  transform: scale(1.06);
+}
+
+.tab-active {
+  --flame-color: #E6C27A;
+}
+
+.tab-active .diya-flame {
+  transform-origin: 12px 10px;
+  animation: diya-flicker 1.6s ease-in-out infinite;
+}
+
+@keyframes diya-flicker {
+  0%, 100% {
+    transform: scale(1, 1);
+  }
+  40% {
+    transform: scale(1.07, 1.16);
+  }
+  70% {
+    transform: scale(0.96, 1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-active .diya-flame {
+    animation: none;
+  }
+  .diya-icon {
+    transition: none;
+  }
+}
+
+/* Smooth anchor & scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Choreographed scroll-reveal transitions (GPU-composited) */
+.reveal-base {
+  opacity: 0;
+  transition-property: opacity, transform, filter;
+  transition-duration: 680ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translate3d(0, 26px, 0);
+}
+
+.reveal-down {
+  transform: translate3d(0, -24px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-26px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(26px, 0, 0);
+}
+
+.reveal-scale {
+  transform: translate3d(0, 14px, 0) scale(0.96);
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal-blur {
+  transform: translate3d(0, 18px, 0);
+  filter: blur(8px);
+  will-change: opacity, transform, filter;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
+
+/* Desktop category ribbon marquee */
+@keyframes categoryRibbonScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.category-ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: categoryRibbonScroll 26s linear infinite;
+  will-change: transform;
+}
+
+.category-ribbon:hover .category-ribbon-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-ribbon-track {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
+
