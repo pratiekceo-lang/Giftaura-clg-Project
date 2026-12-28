@@ -4,6 +4,7 @@ import { Product } from '../types/ecommerce';
 import { useEcommerce } from '../context/EcommerceContext';
 import { FREE_DELIVERY_THRESHOLD, formatINR } from '../utils/cart';
 import { getDiscountPercent } from '../utils/categoryFilters';
+import { OptimizedImage } from './OptimizedImage';
 
 interface ProductCardProps {
   product: Product;
@@ -79,13 +80,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         onClick={handleOpenProduct}
       >
         <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#F3DDD8]/40">
-          <img
+          <OptimizedImage
             src={product.image}
             alt={product.name}
-            loading="lazy"
-            decoding="async"
+            sizes="(max-width: 767px) 50vw, 25vw"
             className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
           />
 
           {/* Badge (top-left) */}
@@ -134,13 +133,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         onClick={handleOpenProduct}
       >
         <div className="relative h-[190px] w-full overflow-hidden rounded-2xl bg-[#F3DDD8]/40">
-          <img
+          <OptimizedImage
             src={product.image}
             alt={product.name}
-            loading="lazy"
-            decoding="async"
+            sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
             className="w-full h-full object-cover md:group-hover:scale-105 transition-transform duration-500 ease-out motion-reduce:transition-none motion-reduce:transform-none"
-            referrerPolicy="no-referrer"
           />
 
           {/* Top-left badge */}

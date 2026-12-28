@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useEcommerce } from '../context/EcommerceContext';
 import { useAuth } from '../hooks/useAuth';
 import { formatINR } from '../utils/cart';
+import { OptimizedImage } from '../components/OptimizedImage';
 import {
   Package,
   MapPin,
@@ -262,9 +263,12 @@ export const AccountPage: React.FC = () => {
                             className="w-12 h-12 rounded-xl overflow-hidden p-1 flex items-center justify-center shrink-0"
                             style={{ backgroundColor: item.product.pastelBgColor || '#FFF0F5' }}
                           >
-                            <img
+                            <OptimizedImage
                               src={item.product.image}
                               alt={item.product.name}
+                              width={48}
+                              height={48}
+                              sizes="48px"
                               className="w-full h-full object-cover rounded-lg"
                             />
                           </div>

@@ -27,7 +27,7 @@ export const categoryService = {
         const imageUrl =
           cat.image_url ||
           seedMatch?.image ||
-          '/src/assets/images/category_celebration_cake_1797684392463.jpg';
+          '/src/assets/images/category_celebration_cake_1797684392463.webp';
         return {
           id: (cat.slug || cat.id) as any,
           name: cat.name,

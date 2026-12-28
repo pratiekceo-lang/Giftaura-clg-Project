@@ -67,7 +67,7 @@ export const paymentService = {
       currency,
       name: 'Giftora Boutique',
       description: `Payment for Order #${orderId}`,
-      image: '/src/assets/images/category_celebration_cake_1797684392463.jpg',
+      image: '/src/assets/images/category_celebration_cake_1797684392463.webp',
       order_id: undefined, // Generated on backend in production
       prefill: {
         name: customerName,

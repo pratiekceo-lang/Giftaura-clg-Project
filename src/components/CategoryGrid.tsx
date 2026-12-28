@@ -14,6 +14,7 @@ import {
 import { useEcommerce } from '../context/EcommerceContext';
 import { CategoryId } from '../types/ecommerce';
 import { Reveal } from './Reveal';
+import { OptimizedImage } from './OptimizedImage';
 import { getStaggerDelay } from '../utils/motion';
 
 export interface ShopByCategoryItem {
@@ -37,7 +38,7 @@ export const SHOP_BY_CATEGORIES: ShopByCategoryItem[] = [
     id: 'cakes',
     name: 'Cakes',
     subtitle: 'Artisanal & freshly baked',
-    image: '/assets/aistudio/Perfect_Chocolate_Cake_Designs_for_Celebrations_93d952fb.jpg',
+    image: '/assets/aistudio/Perfect_Chocolate_Cake_Designs_for_Celebrations_93d952fb.webp',
     objectPosition: 'object-[center_36%] md:object-[center_38%]',
     badge: 'Bestseller',
     href: '/category/cakes',
@@ -52,7 +53,7 @@ export const SHOP_BY_CATEGORIES: ShopByCategoryItem[] = [
     id: 'chocolates',
     name: 'Chocolates',
     subtitle: 'Belgian & Handcrafted',
-    image: '/assets/aistudio/download_e4b8e147.jpg',
+    image: '/assets/aistudio/download_e4b8e147.webp',
     objectPosition: 'object-[center_54%]',
     href: '/category/chocolates',
     alt: 'Assorted handcrafted dark and milk chocolate truffles with nuts and coffee beans',
@@ -65,7 +66,7 @@ export const SHOP_BY_CATEGORIES: ShopByCategoryItem[] = [
     id: 'teddy-bears',
     name: 'Teddy Bears',
     subtitle: 'Plush & Huggable',
-    image: '/assets/aistudio/download__1__8df48498.jpg',
+    image: '/assets/aistudio/download__1__8df48498.webp',
     objectPosition: 'object-[center_42%]',
     badge: 'New',
     href: '/category/teddy-bears',
@@ -79,7 +80,7 @@ export const SHOP_BY_CATEGORIES: ShopByCategoryItem[] = [
     id: 'live-plants',
     name: 'Live Plants',
     subtitle: 'Green Living',
-    image: '/assets/aistudio/The_plant_7228f68d.jpg',
+    image: '/assets/aistudio/The_plant_7228f68d.webp',
     objectPosition: 'object-[center_62%]',
     href: '/category/live-plants',
     alt: 'Fresh indoor green plant in a minimalist white ceramic pot on a wooden table',
@@ -92,7 +93,7 @@ export const SHOP_BY_CATEGORIES: ShopByCategoryItem[] = [
     id: 'bouquets',
     name: 'Bouquets',
     subtitle: 'Handpicked Blooms',
-    image: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_7.18.00_PM_26178170.jpeg',
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_7.18.00_PM_26178170.webp',
     objectPosition: 'object-[center_24%]',
     href: '/category/bouquets',
     alt: 'Peach and cream rose bouquet in a burgundy gift bag',
@@ -105,7 +106,7 @@ export const SHOP_BY_CATEGORIES: ShopByCategoryItem[] = [
     id: 'personalized-gifts',
     name: 'Personalized Gifts',
     subtitle: 'Engraved & Photo',
-    image: '/assets/aistudio/Cute_Food_Gift_Basket_Ideas____c4df5f13.jpg',
+    image: '/assets/aistudio/Cute_Food_Gift_Basket_Ideas____c4df5f13.webp',
     objectPosition: 'object-[center_46%]',
     badge: 'Custom',
     href: '/category/personalized-gifts',
@@ -211,12 +212,15 @@ export const CategoryGrid: React.FC = () => {
                 >
                   {/* Bright, overlay-free photo or pastel gradient fallback */}
                   {cat.image ? (
-                    <img
+                    <OptimizedImage
                       src={cat.image}
                       alt={cat.alt}
-                      loading={cat.featured ? 'eager' : 'lazy'}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
+                      priority={Boolean(cat.featured)}
+                      sizes={
+                        cat.featured
+                          ? '(max-width: 767px) 100vw, 33vw'
+                          : '(max-width: 767px) 50vw, 25vw'
+                      }
                       className={`absolute inset-0 w-full h-full object-cover ${cat.objectPosition} transition-transform duration-500 ease-out md:group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none`}
                     />
                   ) : (

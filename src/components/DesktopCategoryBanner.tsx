@@ -12,6 +12,7 @@ import {
 import { CategoryInfo } from '../data/products';
 import { CategoryId, Product } from '../types/ecommerce';
 import { formatINR } from '../utils/cart';
+import { OptimizedImage } from './OptimizedImage';
 import {
   PRICE_RANGE_OPTIONS,
   PriceRangeId,
@@ -165,13 +166,14 @@ export const DesktopCategoryBanner: React.FC<DesktopCategoryBannerProps> = ({
         )}
 
         <div className="h-[104px] w-full rounded-sm overflow-hidden bg-[#F8E7E4]">
-          <img
+          <OptimizedImage
             src={product.image}
             alt={product.name}
-            loading="eager"
-            decoding="async"
+            priority
+            width={116}
+            height={104}
+            sizes="132px"
             className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
           />
         </div>
 

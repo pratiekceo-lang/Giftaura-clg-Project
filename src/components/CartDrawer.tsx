@@ -3,6 +3,7 @@ import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight, Gift, Tag, Check } fro
 import { useEcommerce } from '../context/EcommerceContext';
 import { useAuth } from '../hooks/useAuth';
 import { formatINR } from '../utils/cart';
+import { OptimizedImage } from './OptimizedImage';
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -140,11 +141,13 @@ export const CartDrawer: React.FC = () => {
                     className="w-20 h-20 rounded-xl overflow-hidden shrink-0 p-1 flex items-center justify-center"
                     style={{ backgroundColor: item.product.pastelBgColor || '#FFF0F5' }}
                   >
-                    <img
+                    <OptimizedImage
                       src={item.product.image}
                       alt={item.product.name}
+                      width={80}
+                      height={80}
+                      sizes="80px"
                       className="w-full h-full object-cover rounded-lg"
-                      referrerPolicy="no-referrer"
                     />
                   </div>
 

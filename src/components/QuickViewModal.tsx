@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Star, Heart, ShoppingBag, ShieldCheck, Gift, Check, ArrowRight } from 'lucide-react';
 import { useEcommerce } from '../context/EcommerceContext';
 import { formatINR } from '../utils/cart';
+import { OptimizedImage } from './OptimizedImage';
 
 export const QuickViewModal: React.FC = () => {
   const {
@@ -61,11 +62,11 @@ export const QuickViewModal: React.FC = () => {
             style={{ backgroundColor: quickViewProduct.pastelBgColor || '#FFF0F5' }}
           >
             <div className="aspect-square w-full rounded-2xl overflow-hidden bg-white/70 p-2 shadow-sm">
-              <img
+              <OptimizedImage
                 src={quickViewProduct.image}
                 alt={quickViewProduct.name}
+                sizes="(max-width: 767px) 100vw, 336px"
                 className="w-full h-full object-cover rounded-xl"
-                referrerPolicy="no-referrer"
               />
             </div>
             {quickViewProduct.badge && (

@@ -18,6 +18,7 @@ import { useAuth } from '../hooks/useAuth';
 import { ShippingAddress } from '../types/ecommerce';
 import { PaymentMethod } from '../types/database';
 import { GIFT_WRAP_FEE, formatINR } from '../utils/cart';
+import { OptimizedImage } from '../components/OptimizedImage';
 import {
   calculateBuyNowTotals,
   getDeliveryDateISO,
@@ -321,11 +322,13 @@ export const BuyNowCheckoutPage: React.FC = () => {
           className="w-18 h-18 rounded-2xl overflow-hidden shrink-0 border border-[#F3DDD8] bg-[#F8E7E4]"
           style={{ backgroundColor: product.pastelBgColor || '#F8E7E4' }}
         >
-          <img
+          <OptimizedImage
             src={product.image}
             alt={product.name}
+            width={72}
+            height={72}
+            sizes="72px"
             className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
           />
         </div>
         <div className="flex-1 min-w-0">
@@ -614,11 +617,13 @@ export const BuyNowCheckoutPage: React.FC = () => {
                   className="w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-[#F3DDD8]"
                   style={{ backgroundColor: product.pastelBgColor || '#F8E7E4' }}
                 >
-                  <img
+                  <OptimizedImage
                     src={product.image}
                     alt={product.name}
+                    width={48}
+                    height={48}
+                    sizes="48px"
                     className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
                   />
                 </div>
                 <div className="flex-1 min-w-0">

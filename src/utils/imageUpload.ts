@@ -2,7 +2,7 @@ import { supabase } from '../lib/supabase';
 import { CategoryId } from '../types/ecommerce';
 
 export const PRODUCT_IMAGES_BUCKET = 'product-images';
-export const MAX_IMAGE_DIMENSION = 1200;
+export const MAX_IMAGE_DIMENSION = 1600;
 
 export interface CompressedImageResult {
   blob: Blob;
@@ -144,12 +144,12 @@ function canvasToBlob(
 }
 
 /**
- * Resize image to max 1200x1200 and compress to WebP when supported (JPEG fallback otherwise).
+ * Resize image to max 1600px and compress to WebP when supported (JPEG fallback otherwise).
  */
 export async function compressAndResizeImage(
   file: File,
   maxSize = MAX_IMAGE_DIMENSION,
-  quality = 0.85
+  quality = 0.82
 ): Promise<CompressedImageResult> {
   if (!file.type.startsWith('image/')) {
     throw new Error('Please select a valid image file (PNG, JPG, WebP, etc.).');

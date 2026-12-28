@@ -14,10 +14,11 @@ import { CategoryId, Product } from '../types/ecommerce';
 import { DiyaIcon } from './DiyaIcon';
 import { PickIcon, PickIconKey } from './PickIcon';
 import { Reveal } from './Reveal';
-import occasionThumbBirthday from '../assets/images/occasion_thumb_birthday_1797867485505.jpg';
-import occasionThumbAnniversary from '../assets/images/occasion_thumb_anniversary_1797867486502.jpg';
-import occasionThumbWedding from '../assets/images/occasion_thumb_wedding_1797867485146.jpg';
-import occasionThumbFestivals from '../assets/images/occasion_thumb_festivals_1797867485765.jpg';
+import { OptimizedImage } from './OptimizedImage';
+import occasionThumbBirthday from '../assets/images/occasion_thumb_birthday_1797867485505.webp';
+import occasionThumbAnniversary from '../assets/images/occasion_thumb_anniversary_1797867486502.webp';
+import occasionThumbWedding from '../assets/images/occasion_thumb_wedding_1797867485146.webp';
+import occasionThumbFestivals from '../assets/images/occasion_thumb_festivals_1797867485765.webp';
 
 export interface OccasionPick {
   name: string;
@@ -87,10 +88,10 @@ export const OCCASION_SPOTLIGHT_DATA: OccasionSpotlightItem[] = [
     mobilePickIconColor: '#A31F4B',
     mobilePickIconBg: '#E7F3EE',
     mobileFeatures: ['Free message card', 'Same-day'],
-    photo: '/src/assets/images/category_celebration_cake_1797684392463.jpg',
+    photo: '/src/assets/images/category_celebration_cake_1797684392463.webp',
     alt: 'Chocolate cherry birthday cake on a white pedestal beside pink flowers, mint gift boxes with peach ribbons, and bunting flags on an emerald green background',
     panelBgImage:
-      '/assets/aistudio/Gemini_Generated_Image_5f6514a756ac9452_b71d9e79.png',
+      '/assets/aistudio/Gemini_Generated_Image_5f6514a756ac9452_b71d9e79.webp',
     isDarkBanner: true,
     picks: [
       { name: 'Rose Drip Cake', price: '₹899', icon: 'cake', thumbBg: '#FFE3EC' },
@@ -124,10 +125,10 @@ export const OCCASION_SPOTLIGHT_DATA: OccasionSpotlightItem[] = [
     mobilePickIconColor: '#B02F68',
     mobilePickIconBg: '#F1E8F8',
     mobileFeatures: ['Free message card', 'Same-day'],
-    photo: '/src/assets/images/category_fresh_bouquets_1797684394096.jpg',
+    photo: '/src/assets/images/category_fresh_bouquets_1797684394096.webp',
     alt: 'Two-tier blush and cream floral anniversary cake on a white pedestal beside red and pink roses, champagne flutes, crimson gift boxes with gold satin ribbons, a velvet ring box, and gold bunting flags on a deep burgundy background',
     panelBgImage:
-      '/assets/aistudio/clean_watermark-removed-Gemini_Generated_Image_8ba1755d7777d5b3_3dd66e89.png',
+      '/assets/aistudio/clean_watermark-removed-Gemini_Generated_Image_8ba1755d7777d5b3_3dd66e89.webp',
     isDarkBanner: true,
     bannerScrimDesktop:
       'bg-gradient-to-r from-[#340916]/86 via-[#340916]/50 via-[45%] to-transparent to-[66%]',
@@ -170,10 +171,10 @@ export const OCCASION_SPOTLIGHT_DATA: OccasionSpotlightItem[] = [
     mobilePickIconColor: '#8A5A12',
     mobilePickIconBg: '#F8ECE2',
     mobileFeatures: ['Free message card', 'Same-day'],
-    photo: '/src/assets/images/hero_gift_collection_1797684395222.jpg',
+    photo: '/src/assets/images/hero_gift_collection_1797684395222.webp',
     alt: 'Brass platter of traditional sweets beside glowing diyas, a brass vase of marigolds and red roses, a wicker dry-fruit hamper with gold ribbon, brocade potli bag, hanging lanterns, and marigold garlands on a deep mahogany background',
     panelBgImage:
-      '/assets/aistudio/Gemini_Generated_Image_566e172ec0c6c781_42637e81.png',
+      '/assets/aistudio/Gemini_Generated_Image_566e172ec0c6c781_42637e81.webp',
     isDarkBanner: true,
     bannerScrimDesktop:
       'bg-gradient-to-r from-[#2D0D09]/86 via-[#2D0D09]/50 via-[45%] to-transparent to-[66%]',
@@ -215,10 +216,10 @@ export const OCCASION_SPOTLIGHT_DATA: OccasionSpotlightItem[] = [
     mobilePickIconColor: '#8C1C45',
     mobilePickIconBg: '#FBECEF',
     mobileFeatures: ['Free message card', 'Same-day'],
-    photo: '/src/assets/images/category_luxury_chocolates_1797684393809.jpg',
+    photo: '/src/assets/images/category_luxury_chocolates_1797684393809.webp',
     alt: 'Two-tier ivory floral cake with gold leaf beside blush and ivory roses, champagne flutes, an embossed ivory gift chest with gold ribbon, an open velvet box with two gold rings, and lace bunting on a deep mahogany background',
     panelBgImage:
-      '/assets/aistudio/Gemini_Generated_Image_ce06e6962dd75030_08691d9e.png',
+      '/assets/aistudio/Gemini_Generated_Image_ce06e6962dd75030_08691d9e.webp',
     isDarkBanner: true,
     bannerScrimDesktop:
       'bg-gradient-to-r from-[#310D10]/86 via-[#310D10]/50 via-[45%] to-transparent to-[66%]',
@@ -524,13 +525,14 @@ export const OccasionSection: React.FC = () => {
             {/* a) Photo Header */}
             <div className="relative h-[150px] w-full overflow-hidden">
               {OCCASION_SPOTLIGHT_DATA.map((occ, idx) => (
-                <img
+                <OptimizedImage
                   key={occ.id}
                   src={occ.panelBgImage ?? occ.photo}
                   alt={occ.alt}
-                  loading={idx === activeIndex ? 'eager' : 'lazy'}
+                  priority={idx === activeIndex}
+                  disableFade
+                  sizes="100vw"
                   aria-hidden={idx !== activeIndex}
-                  referrerPolicy="no-referrer"
                   className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 motion-reduce:transition-none ${
                     idx === activeIndex
                       ? 'opacity-100'
@@ -658,11 +660,10 @@ export const OccasionSection: React.FC = () => {
                           className="h-[62px] w-full rounded-xl overflow-hidden flex items-center justify-center mb-1.5"
                         >
                           {matchedProduct?.image ? (
-                            <img
+                            <OptimizedImage
                               src={matchedProduct.image}
                               alt={pick.name}
-                              loading="lazy"
-                              referrerPolicy="no-referrer"
+                              sizes="112px"
                               className="w-full h-full object-cover"
                             />
                           ) : (
@@ -829,10 +830,11 @@ export const OccasionSection: React.FC = () => {
                         isActive ? 'ring-white/35' : 'ring-[#F3DDD8]'
                       }`}
                     >
-                      <img
+                      <OptimizedImage
                         src={occ.desktopThumb}
                         alt={occ.desktopThumbAlt}
-                        loading="lazy"
+                        sizes="66px"
+                        disableSrcSet
                         className={`w-full h-full object-cover ${
                           occ.desktopThumbObjectPosition ?? 'object-center'
                         } transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none`}
@@ -900,9 +902,11 @@ export const OccasionSection: React.FC = () => {
                     isContentVisible ? 'opacity-100' : 'opacity-0'
                   }`}
                 >
-                  <img
+                  <OptimizedImage
                     src={activeOccasion.panelBgImage}
                     alt=""
+                    disableFade
+                    sizes="(max-width: 1023px) 100vw, 60vw"
                     className="absolute inset-0 w-full h-full object-cover object-[78%_center]"
                   />
                   {/* Scrim so text stays crisp over the left side without washing out the cake & flowers */}
@@ -921,9 +925,11 @@ export const OccasionSection: React.FC = () => {
                     isContentVisible ? 'opacity-100' : 'opacity-0'
                   }`}
                 >
-                  <img
+                  <OptimizedImage
                     src={activeOccasion.panelBgImage}
                     alt=""
+                    disableFade
+                    sizes="100vw"
                     className="absolute inset-0 w-full h-full object-cover object-left-top opacity-70"
                   />
                   <div
@@ -944,9 +950,11 @@ export const OccasionSection: React.FC = () => {
                   isContentVisible ? 'opacity-100' : 'opacity-0'
                 }`}
               >
-                <img
+                <OptimizedImage
                   src={activeOccasion.panelBgImage}
                   alt=""
+                  disableFade
+                  sizes="60vw"
                   className="absolute bottom-0 right-0 h-[88%] xl:h-[102%] w-auto max-w-none object-contain object-right-bottom"
                 />
               </div>
@@ -955,10 +963,11 @@ export const OccasionSection: React.FC = () => {
             {/* IMAGE SIDE */}
             {activeOccasion.panelBgImage && activeOccasion.isDarkBanner ? (
               <div className="lg:hidden relative -mx-5 -mb-5 md:-mx-7 md:-mb-7 h-[215px] sm:h-[250px] md:h-[275px] shrink-0 overflow-hidden rounded-b-3xl">
-                <img
+                <OptimizedImage
                   src={activeOccasion.panelBgImage}
                   alt={activeOccasion.alt}
-                  loading="lazy"
+                  disableFade
+                  sizes="100vw"
                   className={`absolute right-0 bottom-0 h-full w-auto max-w-none transition-all duration-500 motion-reduce:transition-none ${
                     isContentVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
                   }`}
@@ -986,10 +995,11 @@ export const OccasionSection: React.FC = () => {
             ) : activeOccasion.panelBgImage ? (
               <div className="lg:hidden relative w-full h-48 sm:h-56 md:h-64 -mt-1 shrink-0">
                 <div className="w-full h-full overflow-hidden">
-                  <img
+                  <OptimizedImage
                     src={activeOccasion.panelBgImage}
                     alt={activeOccasion.alt}
-                    loading="lazy"
+                    disableFade
+                    sizes="100vw"
                     className={`w-full h-full object-cover object-[86%_bottom] md:object-[88%_bottom] transition-all duration-500 motion-reduce:transition-none ${
                       isContentVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
                     }`}
@@ -1008,12 +1018,12 @@ export const OccasionSection: React.FC = () => {
               <div className="w-44 h-56 mx-auto md:mx-0 md:h-auto md:w-44 lg:w-52 shrink-0 relative">
                 <div className="absolute inset-0 rounded-t-full rounded-b-2xl overflow-hidden shadow-md bg-white/60">
                   {OCCASION_SPOTLIGHT_DATA.map((occ, idx) => (
-                    <img
+                    <OptimizedImage
                       key={occ.id}
                       src={occ.photo}
                       alt={occ.alt}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
+                      disableFade
+                      sizes="220px"
                       className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 motion-reduce:transition-none motion-reduce:transform-none ${
                         idx === activeIndex
                           ? 'opacity-100 scale-100'

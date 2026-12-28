@@ -12,6 +12,7 @@ import {
 import { CategoryInfo } from '../data/products';
 import { CategoryId, Product } from '../types/ecommerce';
 import { DesktopCategoryBanner } from './DesktopCategoryBanner';
+import { OptimizedImage } from './OptimizedImage';
 import {
   PRICE_RANGE_OPTIONS,
   PriceRangeId,
@@ -204,18 +205,18 @@ export const CategoryHeader: React.FC<CategoryHeaderProps> = ({
           }`}
         >
           {hasHeroPhoto && (
-            <img
+            <OptimizedImage
               ref={heroImgRef}
               src={heroSrc}
               alt={`${category.name} curated gift collection`}
-              loading="eager"
-              decoding="async"
+              priority
+              disableFade
+              sizes="100vw"
               onLoad={() => setHeroLoaded(true)}
               onError={() => setHeroError(true)}
               className={`absolute inset-0 w-full h-full object-cover object-center contrast-[1.05] saturate-[1.1] transition-opacity duration-500 motion-reduce:transition-none ${
                 heroLoaded ? 'opacity-100' : 'opacity-0'
               }`}
-              referrerPolicy="no-referrer"
             />
           )}
 
@@ -323,14 +324,16 @@ export const CategoryHeader: React.FC<CategoryHeaderProps> = ({
               <div className="flex items-center shrink-0" aria-hidden="true">
                 {thumbnailSlots.map((prod, idx) =>
                   prod?.image ? (
-                    <img
+                    <OptimizedImage
                       key={prod.id}
                       src={prod.image}
                       alt=""
+                      width={22}
+                      height={22}
+                      sizes="24px"
                       className={`w-[22px] h-[22px] rounded-full object-cover border-2 border-white bg-[#F8E7E4] ${
                         idx > 0 ? '-ml-[7px]' : ''
                       }`}
-                      referrerPolicy="no-referrer"
                     />
                   ) : (
                     <span

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useEcommerce } from '../context/EcommerceContext';
 import { formatINR, checkPincodeDelivery, GIFT_WRAP_FEE } from '../utils/cart';
 import { ProductCard } from '../components/ProductCard';
+import { OptimizedImage } from '../components/OptimizedImage';
 import {
   Star,
   Heart,
@@ -206,11 +207,12 @@ export const ProductDetailsPage: React.FC = () => {
                 className="relative aspect-square w-full rounded-2xl overflow-hidden p-3 border border-[#F3DDD8] group cursor-crosshair"
                 style={{ backgroundColor: product.pastelBgColor || '#FFF0F5' }}
               >
-                <img
+                <OptimizedImage
                   src={activeImage || product.image}
                   alt={product.name}
+                  priority
+                  sizes="(max-width: 1023px) 100vw, 50vw"
                   className="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-115"
-                  referrerPolicy="no-referrer"
                 />
 
                 {product.badge && (
@@ -235,9 +237,12 @@ export const ProductDetailsPage: React.FC = () => {
                         activeImage === img ? 'border-[#A81F4C] scale-102' : 'border-transparent bg-pink-50'
                       }`}
                     >
-                      <img
+                      <OptimizedImage
                         src={img}
                         alt={`Thumbnail ${idx + 1}`}
+                        width={72}
+                        height={72}
+                        sizes="80px"
                         className="w-full h-full object-cover rounded-lg"
                       />
                     </button>

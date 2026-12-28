@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useEcommerce } from '../context/EcommerceContext';
 import { useAuth } from '../hooks/useAuth';
 import { formatINR } from '../utils/cart';
+import { OptimizedImage } from '../components/OptimizedImage';
 import {
   ShoppingBag,
   Trash2,
@@ -125,11 +126,13 @@ export const CartPage: React.FC = () => {
                         style={{ backgroundColor: item.product.pastelBgColor || '#FFF0F5' }}
                         onClick={() => navigateTo('product', { productId: item.product.id })}
                       >
-                        <img
+                        <OptimizedImage
                           src={item.product.image}
                           alt={item.product.name}
+                          width={80}
+                          height={80}
+                          sizes="80px"
                           className="w-full h-full object-cover rounded-xl"
-                          referrerPolicy="no-referrer"
                         />
                       </div>
 

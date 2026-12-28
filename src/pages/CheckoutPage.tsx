@@ -3,6 +3,7 @@ import { useEcommerce } from '../context/EcommerceContext';
 import { useAuth } from '../hooks/useAuth';
 import { ShippingAddress } from '../types/ecommerce';
 import { formatINR } from '../utils/cart';
+import { OptimizedImage } from '../components/OptimizedImage';
 import { CheckoutAddressForm } from '../components/checkout/CheckoutAddressForm';
 import { CheckoutPaymentMethods } from '../components/checkout/CheckoutPaymentMethods';
 import {
@@ -188,9 +189,12 @@ export const CheckoutPage: React.FC = () => {
                       className="w-12 h-12 rounded-xl overflow-hidden shrink-0 p-1 flex items-center justify-center"
                       style={{ backgroundColor: item.product.pastelBgColor || '#FFF0F5' }}
                     >
-                      <img
+                      <OptimizedImage
                         src={item.product.image}
                         alt={item.product.name}
+                        width={48}
+                        height={48}
+                        sizes="48px"
                         className="w-full h-full object-cover rounded-lg"
                       />
                     </div>

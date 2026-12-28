@@ -7,6 +7,7 @@ import { orderService } from '../services/orderService';
 import { couponService } from '../services/couponService';
 import { Product, CategoryId } from '../types/ecommerce';
 import { formatINR } from '../utils/cart';
+import { OptimizedImage } from '../components/OptimizedImage';
 import {
   compressAndResizeImage,
   uploadProductImage,
@@ -200,7 +201,7 @@ export const AdminPage: React.FC = () => {
     setIsCompressing(true);
 
     try {
-      const result = await compressAndResizeImage(file, 1200, 0.85);
+      const result = await compressAndResizeImage(file, 1600, 0.82);
       revokePreviewUrl(imagePreviewUrl);
       const nextPreviewUrl = URL.createObjectURL(result.blob);
       setCompressedImage(result);
@@ -700,9 +701,12 @@ export const AdminPage: React.FC = () => {
                           <tr key={p.id} className="hover:bg-pink-50/40">
                             <td className="py-3">
                               {p.image ? (
-                                <img
+                                <OptimizedImage
                                   src={p.image}
                                   alt={p.name}
+                                  width={44}
+                                  height={44}
+                                  sizes="44px"
                                   className="w-11 h-11 object-cover rounded-xl border border-pink-100 bg-pink-50"
                                 />
                               ) : (
@@ -845,9 +849,12 @@ export const AdminPage: React.FC = () => {
                       key={c.id}
                       className="p-4 rounded-2xl border border-pink-100 bg-[#FFF0F5]/30 flex items-center gap-3"
                     >
-                      <img
+                      <OptimizedImage
                         src={c.image}
                         alt={c.name}
+                        width={56}
+                        height={56}
+                        sizes="56px"
                         className="w-14 h-14 rounded-xl object-cover border border-pink-200 bg-white"
                       />
                       <div>
@@ -907,7 +914,7 @@ export const AdminPage: React.FC = () => {
                         {editingProduct ? 'Edit Gift Product' : 'Add New Gift Product'}
                       </h3>
                       <p className="text-[11px] text-[#463C49]">
-                        Images are resized to max 1200×1200 and compressed to WebP before upload.
+                        Images are resized to max 1600px and compressed to WebP before upload.
                       </p>
                     </div>
                     <button
@@ -1050,7 +1057,7 @@ export const AdminPage: React.FC = () => {
                             <Upload className="w-3.5 h-3.5" />
                             <span>
                               {isCompressing
-                                ? 'Compressing image...'
+                                ? 'Optimizing image...'
                                 : editingProduct
                                   ? 'Replace Product Image'
                                   : imagePreviewUrl
@@ -1059,15 +1066,28 @@ export const AdminPage: React.FC = () => {
                             </span>
                           </button>
 
-                          {compressedImage ? (
+                          {isCompressing ? (
+                            <p className="text-[11px] text-[#A81F4C] font-medium">
+                              Optimizing image to WebP...
+                            </p>
+                          ) : compressedImage ? (
                             <p className="text-[11px] text-emerald-700 font-medium">
-                              Ready: {compressedImage.width}×{compressedImage.height}px ·{' '}
-                              {compressedImage.extension.toUpperCase()} ·{' '}
+                              Optimized ({compressedImage.width}×{compressedImage.height}px ·{' '}
+                              {compressedImage.extension.toUpperCase()}):{' '}
+                              {Math.max(1, Math.round(compressedImage.originalSize / 1024))} KB →{' '}
                               {Math.max(1, Math.round(compressedImage.compressedSize / 1024))} KB
+                              {compressedImage.originalSize > 0 &&
+                                ` (${Math.max(
+                                  0,
+                                  Math.round(
+                                    (1 - compressedImage.compressedSize / compressedImage.originalSize) *
+                                      100
+                                  )
+                                )}% smaller)`}
                             </p>
                           ) : (
                             <p className="text-[11px] text-[#463C49]">
-                              PNG, JPG, or WebP. Auto-resized up to 1200×1200 and converted to WebP.
+                              PNG, JPG, or WebP. Auto-resized up to 1600px and converted to WebP.
                             </p>
                           )}
                         </div>

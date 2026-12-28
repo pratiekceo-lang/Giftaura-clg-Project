@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { Mail, CheckCircle2, Gift } from 'lucide-react';
 import { useEcommerce } from '../context/EcommerceContext';
 import { Reveal } from './Reveal';
+import { OptimizedImage } from './OptimizedImage';
 
 const NEWSLETTER_BANNER_IMAGE =
-  '/assets/aistudio/Gemini_Generated_Image_76521713519a3842_3be4a7a7.png';
+  '/assets/aistudio/Gemini_Generated_Image_76521713519a3842_3be4a7a7.webp';
 
 export const NewsletterSection: React.FC = () => {
   const { applyPromo, showToast } = useEcommerce();
@@ -34,11 +35,11 @@ export const NewsletterSection: React.FC = () => {
         >
           {/* Top Image Area */}
           <div className="relative w-full h-44 overflow-hidden">
-            <img
+            <OptimizedImage
               src={NEWSLETTER_BANNER_IMAGE}
               alt="Curated gift boxes, plush teddy bear, fresh flowers, macarons, and cake"
-              loading="lazy"
-              decoding="async"
+              sizes="100vw"
+              disableSrcSet
               className="w-full h-full object-cover object-center"
             />
             {/* Bottom-only fade into card burgundy gradient */}

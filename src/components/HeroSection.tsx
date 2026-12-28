@@ -2,7 +2,8 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useEcommerce } from '../context/EcommerceContext';
 import { useScrollParallax } from '../hooks/useScrollParallax';
-import heroBoutiqueBg from '../assets/images/hero_boutique_lifestyle_1797700580835.jpg';
+import { OptimizedImage } from './OptimizedImage';
+import heroBoutiqueBg from '../assets/images/hero_boutique_lifestyle_1797700580835.webp';
 
 const TRUST_HIGHLIGHTS = [
   'Thoughtful Gifting',
@@ -36,13 +37,13 @@ export const HeroSection: React.FC = () => {
       <div className="md:hidden">
         <div className="relative w-full h-[400px] min-[400px]:h-[420px] overflow-hidden rounded-b-3xl bg-mesh-hero">
           {/* Full-bleed Hero Photo */}
-          <img
+          <OptimizedImage
             ref={mobileImgRef}
             src={heroBoutiqueBg}
             alt="Luxury curated gift boxes, fresh pink flowers in a ceramic vase, macarons, and a plush teddy bear on a table"
-            loading="eager"
+            priority
             decoding="sync"
-            fetchPriority="high"
+            disableSrcSet
             className="absolute inset-0 w-full h-full object-cover object-[90%_bottom] will-change-transform"
           />
 
@@ -104,13 +105,13 @@ export const HeroSection: React.FC = () => {
       {/* Desktop Hero (>= 768px) */}
       <div className="hidden md:flex relative w-full min-h-[640px] lg:min-h-[690px] xl:min-h-[720px] items-center overflow-hidden bg-mesh-hero">
         {/* Full-bleed background image */}
-        <img
+        <OptimizedImage
           ref={desktopImgRef}
-          src="/assets/aistudio/Gemini_Generated_Image_9b87b71c01651084_4f60b2a7.png"
+          src="/assets/aistudio/Gemini_Generated_Image_9b87b71c01651084_4f60b2a7.webp"
           alt="Two-tier chocolate ombre cake, potted green plant, handcrafted chocolates, custom gift hamper basket, and plush teddy bear arranged on a sunlit wooden table"
-          loading="eager"
+          priority
           decoding="sync"
-          fetchPriority="high"
+          disableSrcSet
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center will-change-transform"
         />
 
